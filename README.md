@@ -47,7 +47,7 @@ All were read in the official documents on 27 December 2026.
 | [Reporting form](https://www.cert-in.org.in/PDF/certinirform.pdf) | The order of the report |
 | [Extension, 27 June 2022](https://www.cert-in.org.in/PDF/CERT-In_directions_extension_MSMEs_and_validation_27.06.2022.pdf) | Small firms |
 
-Once a week, GitHub checks whether these four have changed and opens an issue if so. A person then reads them.
+Once a week, GitHub checks whether these four have changed. If one has, or cannot be opened, it opens an issue and a person reads it.
 
 **One thing to know:** the Directions say to report every kind of incident on the list. The FAQ keeps the six hours for certain cases, but also says it is not a legal document. When yours is in between, the page tells you to ask whoever decides on compliance.
 

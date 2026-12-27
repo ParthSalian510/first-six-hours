@@ -31,6 +31,12 @@ export function practise(story: Story, show: (n: HTMLElement) => void, leave: ()
   show(d.node);
 }
 
+/** On a phone the heading row is gone, so each cell carries its own heading. */
+function cell(of: string, ...kids: (string | Node)[]): HTMLElement {
+  const td = el("td", {}, ...kids);
+  td.dataset.of = of;
+  return td;
+}
 const kindName = (k: Kind | "") => typeOf(k)?.plain ?? (k === "none" ? "None of these" : k === "unsure" ? "Not sure" : "Nothing chosen");
 
 function compare(story: Story, book: Book, step: number, leave: () => void): HTMLElement {
@@ -58,7 +64,7 @@ function compare(story: Story, book: Book, step: number, leave: () => void): HTM
       el("tbody", {}, ...story.facts.map((f) => {
         const wrote = d.fields[f.field].trim(), shown = f.field === "began" && wrote ? was(wrote) : wrote;
         const when = f.known === 0 ? "Never learned in this story" : f.known <= step + 1 ? `Known at ${time(toMs(story.messages[f.known - 1]!.at)!)}` : `Not known until ${time(toMs(story.messages[f.known - 1]!.at)!)}`;
-        return el("tr", {}, el("th", { scope: "row" }, FIELDS.find((x) => x.id === f.field)!.ask), el("td", {}, shown || "Not known yet"), el("td", {}, f.value, el("span", { class: "help" }, when)));
+        return el("tr", {}, el("th", { scope: "row" }, FIELDS.find((x) => x.id === f.field)!.ask), cell("You wrote", shown || "Not known yet"), cell("In the story", f.value, el("span", { class: "help" }, when)));
       })))),
     el("h2", {}, "Worth remembering"),
     el("ul", { class: "reasons" }, ...story.lessons.map((l) => el("li", {}, l.why, " ", cite(l)))),

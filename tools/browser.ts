@@ -185,6 +185,7 @@ const checks: [string, () => Promise<void>][] = [
     await t.picture("phone-real", true);
     await t.run(`press("First Six Hours"); all('.practise li button')[0].click(); while ($(".story button.main:not([hidden])")) $(".story button.main").click(); press("Send it");`);
     await fits("comparison");
+    assert.equal(await t.run("return all('td').filter((n) => n.getBoundingClientRect().right > 360).length"), 0);
     await t.picture("phone-compare", true);
   }],
   ["the keyboard reaches everything, in order", async () => {

@@ -54,7 +54,7 @@ export function desk(o: Options): Desk {
     try { await navigator.clipboard.writeText(text); said.textContent = done; }
     catch { getSelection()?.selectAllChildren(node); said.textContent = "Selected. Press Ctrl+C or Cmd+C to copy."; }
   };
-  const markSent = el("button", { type: "button", onclick: () => o.sent() }, o.practice ? "Send it, and see how you did" : "I have sent this");
+  const markSent = el("button", { type: "button", class: o.practice ? "main" : "", onclick: () => o.sent() }, o.practice ? "Send it, and see how you did" : "I have sent this");
   const sentNote = el("p", { class: "help" }), missing = el("p", { class: "missing" });
 
   const box = (f: Field): HTMLElement => {
@@ -92,9 +92,10 @@ export function desk(o: Options): Desk {
         el("p", { class: "to" }, "Email it to ", el("strong", {}, MAIL), ` or phone ${PHONE}.`),
         subject, report, missing,
         el("div", { class: "actions" },
-          el("button", { type: "button", class: "main", onclick: () => copy(letter.text, report, "Report copied.") }, "Copy the report"),
+          o.practice && markSent,
+          el("button", { type: "button", class: o.practice ? "" : "main", onclick: () => copy(letter.text, report, "Report copied.") }, "Copy the report"),
           el("button", { type: "button", onclick: () => copy(letter.subject, subject, "Subject copied.") }, "Copy the subject"),
-          el("button", { type: "button", onclick: () => print() }, "Print"), markSent, said),
+          el("button", { type: "button", onclick: () => print() }, "Print"), !o.practice && markSent, said),
         sentNote)));
 
   let lastAnswer = "", lastStrip = "";
