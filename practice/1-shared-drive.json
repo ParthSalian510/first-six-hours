@@ -1,0 +1,32 @@
+{
+  "title": "The shared drive",
+  "about": "A clothing maker with 60 staff. Accounts cannot open any files.",
+  "scene": "You are Arun, the only IT manager at Example Textiles in Surat. It is Tuesday morning.",
+  "you": { "role": "Our own organisation", "name": "Arun, IT manager", "organisation": "Example Textiles", "phone": "00000 00000", "email": "arun@example.com", "address": "Surat, Gujarat", "place": "Surat, Gujarat, India" },
+  "messages": [
+    { "at": "2026-02-10T09:12", "from": "Meera, accounts, by phone", "text": "I can't open anything on the shared drive. Every file name now ends in .locked. Is it just me?" },
+    { "at": "2026-02-10T09:40", "from": "What you find", "text": "Both file servers, fs-01 and fs-02, are the same. They run Windows Server 2019. Each folder has a text file asking for money." },
+    { "at": "2026-02-10T10:25", "from": "What you do", "text": "You pull the network cables from both servers. Last night's backup is on a separate system and looks complete." },
+    { "at": "2026-02-10T11:50", "from": "VPN log", "text": "At 02:37 someone signed in with the account of a contractor who left in November. They came from 203.0.113.24." },
+    { "at": "2026-02-10T13:30", "from": "Your director", "text": "Can we wait until we know everything before we tell the government? I don't want to send something half finished." },
+    { "at": "2026-02-10T14:40", "from": "What you find", "text": "The other computers look clean. You cannot tell yet whether any files were copied out." }
+  ],
+  "expected": {
+    "noticed": { "is": "2026-02-10T09:12", "alsoFine": ["2026-02-10T09:40"], "why": "Meera's call is when you were told that something was wrong. You could argue for 09:40, when you saw it yourself. If two times are possible, the earlier one is safer." },
+    "kind": { "is": "v", "alsoFine": ["iii", "ii"], "why": "Ransomware is named in the list. Getting in with an old account also fits type iii.", "source": "directions", "where": "Annexure I, v" },
+    "yes": ["scale"],
+    "decision": { "is": "report", "why": "It is on the list, and someone got into your computers, which the FAQ gives as an example.", "source": "faq", "where": "Question 30" }
+  },
+  "lessons": [
+    { "why": "You do not have to wait until you know everything. Send what you have and add the rest later.", "source": "faq", "where": "Question 30" },
+    { "why": "“Did they copy our files?” has no answer yet. Writing that you do not know is better than writing no." }
+  ],
+  "facts": [
+    { "field": "description", "known": 2, "value": "Files on fs-01 and fs-02 are locked, with a demand for money." },
+    { "field": "os", "known": 2, "value": "Windows Server 2019" },
+    { "field": "began", "known": 4, "value": "10 February, 02:37, the sign-in with the old account" },
+    { "field": "source", "known": 4, "value": "203.0.113.24, through a former contractor's VPN account" },
+    { "field": "done", "known": 3, "value": "Both servers taken off the network. Backup checked." },
+    { "field": "logs", "known": 4, "value": "VPN log" }
+  ]
+}

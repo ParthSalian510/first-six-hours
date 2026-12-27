@@ -1,0 +1,11 @@
+name: Something does not work
+description: The page misbehaves, or is hard to use.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes: { label: What did you do, and what happened?, description: "Use made-up details, please." }
+    validations: { required: true }
+  - type: input
+    id: browser
+    attributes: { label: Browser and device }

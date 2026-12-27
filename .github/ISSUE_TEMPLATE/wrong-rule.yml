@@ -1,0 +1,15 @@
+name: A rule is wrong or out of date
+description: The most useful thing you can report.
+labels: ["wrong rule"]
+body:
+  - type: markdown
+    attributes:
+      value: "Please do not describe a real incident, name an organisation, or paste anything from work."
+  - type: textarea
+    id: says
+    attributes: { label: What does the page say? }
+    validations: { required: true }
+  - type: textarea
+    id: official
+    attributes: { label: What does the official text say?, description: "A link and the section, if you have them." }
+    validations: { required: true }

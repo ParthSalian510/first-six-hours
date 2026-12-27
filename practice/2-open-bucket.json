@@ -1,0 +1,31 @@
+{
+  "title": "A stranger's email",
+  "about": "A clinic. A researcher says they can read something they should not.",
+  "scene": "You are Farah, who looks after the systems of Example Clinic in Pune. You start work on Monday at half past eight.",
+  "you": { "role": "Our own organisation", "name": "Farah, systems administrator", "organisation": "Example Clinic", "phone": "00000 00000", "email": "farah@example.com", "address": "Pune, Maharashtra", "place": "Pune, Maharashtra, India" },
+  "messages": [
+    { "at": "2026-03-09T08:30", "from": "Shared mailbox, received at 06:50 today", "text": "Hello. I look for open storage as a hobby. Anyone can list and read your bucket example-clinic-reports. I opened two files to make sure and then stopped. They look like lab reports with names." },
+    { "at": "2026-03-09T08:55", "from": "What you find", "text": "It is true. The bucket holds 4,120 lab reports with names, ages and phone numbers. You close it to the public." },
+    { "at": "2026-03-09T09:35", "from": "Change history", "text": "The bucket was opened on 21 February at 18:05, during a move to a new report viewer. Nobody meant to do it." },
+    { "at": "2026-03-09T10:20", "from": "A colleague", "text": "Nobody attacked us, it was our own mistake. So it isn't a cyber incident, is it?" },
+    { "at": "2026-03-09T11:45", "from": "What you find", "text": "Access logs were never switched on for this bucket. You cannot say who else read it." }
+  ],
+  "expected": {
+    "noticed": { "is": "2026-03-09T06:50", "alsoFine": ["2026-03-09T08:30"], "why": "The Directions also count being told. The official text does not say whether that is when the email arrived or when you read it, so the earlier time is safer.", "source": "directions", "where": "Direction (ii)" },
+    "kind": { "is": "xii", "alsoFine": ["xi", "xviii"], "why": "Protected data was open to the public. That is a leak, even with no attacker.", "source": "faq", "where": "Annexure I, xii" },
+    "yes": ["data"],
+    "decision": { "is": "report", "why": "Data breaches and leaks are on the list, and the FAQ names them for the six hours.", "source": "faq", "where": "Question 30" }
+  },
+  "lessons": [
+    { "why": "A mistake counts. The FAQ gives wrong settings and user error as causes of a data leak.", "source": "faq", "where": "Annexure I, xii" },
+    { "why": "The Directions say to keep logs of all systems for 180 days. Here the missing log is itself worth reporting.", "source": "directions", "where": "Direction (iv)" }
+  ],
+  "facts": [
+    { "field": "description", "known": 2, "value": "4,120 lab reports with names, ages and phone numbers were open to anyone." },
+    { "field": "make", "known": 1, "value": "Cloud storage bucket example-clinic-reports" },
+    { "field": "began", "known": 3, "value": "21 February, 18:05" },
+    { "field": "done", "known": 2, "value": "Bucket closed to the public" },
+    { "field": "logs", "known": 5, "value": "None for this bucket. Change history only." },
+    { "field": "source", "known": 0, "value": "Nobody can say who else read the files." }
+  ]
+}

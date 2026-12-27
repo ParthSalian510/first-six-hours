@@ -1,0 +1,28 @@
+name: Has CERT-In changed its documents?
+on:
+  schedule:
+    - cron: "23 4 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Compare, and open an issue if something differs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          if node tools/watch.ts > found.md; then cat found.md; exit 0; fi
+          cat found.md
+          test -s found.md
+          title="CERT-In's documents need reading again"
+          open=$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number // empty')
+          if [ -n "$open" ]; then echo "Already open: issue $open"; else gh issue create --title "$title" --body-file found.md; fi

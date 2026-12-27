@@ -1,0 +1,15 @@
+name: An idea for a practice incident
+description: No code needed. Tell me the story, and I will turn it into a file.
+labels: ["practice incident"]
+body:
+  - type: markdown
+    attributes:
+      value: "**Make it up.** Do not retell a real incident, even with the names changed."
+  - type: textarea
+    id: story
+    attributes: { label: What happens?, description: "Three to six messages, with a time for each. Who tells you what?" }
+    validations: { required: true }
+  - type: textarea
+    id: argue
+    attributes: { label: What would people argue about?, description: "When the clock started, whether it counts, or what to write." }
+    validations: { required: true }

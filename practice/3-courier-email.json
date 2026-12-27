@@ -1,0 +1,28 @@
+{
+  "title": "Six courier emails",
+  "about": "An engineering firm. The mail filter has caught something, a little late.",
+  "scene": "You are Joel, on the security desk of Example Engineering in Chennai. It is a quiet Thursday.",
+  "you": { "role": "Our own organisation", "name": "Joel, security analyst", "organisation": "Example Engineering", "phone": "00000 00000", "email": "joel@example.com", "address": "Chennai, Tamil Nadu", "place": "Chennai, Tamil Nadu, India" },
+  "messages": [
+    { "at": "2026-04-16T11:05", "from": "Mail filter", "text": "Six messages delivered at 10:48 are now marked as phishing. Subject: “Your parcel is waiting”. They link to parcel.example.net, which copies a sign-in page." },
+    { "at": "2026-04-16T11:20", "from": "The six people, by chat", "text": "Four deleted it. Two had not seen it yet. All six say they did not open the link." },
+    { "at": "2026-04-16T11:45", "from": "Web proxy log", "text": "No computer in the company has visited parcel.example.net." },
+    { "at": "2026-04-16T12:30", "from": "A colleague", "text": "We get these every week. If we report this one, do we report them all?" }
+  ],
+  "expected": {
+    "noticed": { "is": "2026-04-16T11:05", "why": "The filter's alert is when you noticed. The messages arrived earlier, but nobody knew then.", "source": "directions", "where": "Direction (ii)" },
+    "kind": { "is": "vii", "why": "Phishing is named in the list, whether or not it worked.", "source": "directions", "where": "Annexure I, vii" },
+    "yes": [],
+    "decision": { "is": "ask", "why": "The Directions list phishing. The FAQ keeps the six hours for certain cases, and nobody was caught here. The two do not agree, so whoever decides on compliance should choose.", "source": "faq", "where": "Question 30" }
+  },
+  "lessons": [
+    { "why": "Decide once, on a calm day, what your organisation does about phishing that failed. Write it down, with the reason." },
+    { "why": "The answer changes if one person typed a password. Check the proxy log before you trust six memories." }
+  ],
+  "facts": [
+    { "field": "description", "known": 3, "value": "Six phishing emails arrived. No one opened the link." },
+    { "field": "source", "known": 1, "value": "parcel.example.net, subject “Your parcel is waiting”" },
+    { "field": "began", "known": 1, "value": "16 April, 10:48" },
+    { "field": "logs", "known": 3, "value": "Mail filter and web proxy logs" }
+  ]
+}

@@ -1,0 +1,124 @@
+@font-face {
+  font-family: "Anek Latin";
+  src: url("../node_modules/@fontsource-variable/anek-latin/files/anek-latin-latin-standard-normal.woff2") format("woff2");
+  font-weight: 100 800; font-stretch: 75% 125%; font-display: swap;
+}
+/* An office wall: limewash with a little blue in it, red oxide paint below, and a stripe between them. */
+:root {
+  --wall: #dce6ee; --wall-deep: #b9cad8; --sheet: #fdfefe; --oxide: #7b2f27; --oxide-deep: #612219; --on-oxide: #fdeee6;
+  --ink: #1a2733; --soft: #44566a; --line: #8497a8;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { background: var(--oxide); }
+body { margin: 0; overflow-wrap: anywhere; min-height: 100vh; display: flex; flex-direction: column; background: var(--wall); color: var(--ink); font: 400 1.0625rem/1.5 "Anek Latin", system-ui, sans-serif; }
+/* The same left edge everywhere, whatever the width of the text. */
+:root { --side: max(clamp(1rem, 4vw, 3rem), (100vw - 78rem) / 2); }
+header, .clock, .columns, .hero, .practise, .compare, footer, .problem { padding-inline: var(--side); }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .25rem 1.5rem; padding-block: 1rem; }
+header > a { color: var(--ink); font-weight: 700; font-size: 1.25rem; font-stretch: 80%; text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.25rem; }
+main { flex: 1; } main:focus { outline: 0; }
+a { color: var(--oxide); text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+h1 { margin: 0; font-size: clamp(2.5rem, 7.4vw, 5.75rem); line-height: .95; font-weight: 750; font-stretch: 76%; letter-spacing: -.015em; text-wrap: balance; }
+h2 { margin: 0 0 .5rem; font-size: 1.625rem; line-height: 1.15; font-weight: 700; font-stretch: 84%; }
+h3 { margin: 0 0 .5rem; font-size: 1.1875rem; font-weight: 650; }
+p { margin: 0 0 .75rem; max-width: 42rem; }
+.lead { font-size: 1.25rem; line-height: 1.4; max-width: 38rem; }
+.help { color: var(--soft); font-size: 1rem; line-height: 1.4; }
+.problem { background: var(--oxide); color: var(--on-oxide); padding-block: .75rem; margin: 0; max-width: none; }
+
+button, .button { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .4rem 0; font: inherit; font-weight: 550; color: var(--oxide); background: none; border: 0; border-radius: 3px; text-decoration: underline; text-underline-offset: .25em; cursor: pointer; text-align: left; }
+button:hover, .button:hover { color: var(--oxide-deep); text-decoration-thickness: 2px; }
+button.main { background: var(--oxide); color: var(--on-oxide); text-decoration: none; padding: .5rem 1.25rem; font-weight: 650; }
+button.main:hover { background: var(--oxide-deep); }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.5rem; }
+
+.strip { margin-top: 1.75rem; }
+.sky { position: relative; height: clamp(3.5rem, 8vw, 5.5rem); overflow: hidden; }
+.paint { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--oxide) repeating-linear-gradient(0deg, #ffffff0d 0 1px, transparent 1px 5px, #0000000f 5px 6px, transparent 6px 11px); }
+.hours { display: flex; justify-content: space-between; padding-top: .35rem; font-variant-numeric: tabular-nums; font-size: 1rem; color: var(--soft); }
+.hours span:last-child { color: var(--ink); font-weight: 700; }
+
+.home { display: flex; flex-direction: column; min-height: 100%; }
+.hero { padding-top: clamp(1.5rem, 6vh, 4rem); }
+.hero h1 { max-width: 60rem; } .hero h1 span { display: block; font-variant-numeric: tabular-nums; }
+.hero .lead { margin-block: 1.25rem 1rem; }
+.hero .strip { margin-top: 2.5rem; }
+/* On the first page the stripe runs the whole wall, and the oxide starts under it. */
+.hero > div:last-child { margin-inline: calc(-1 * var(--side)); }
+.hero .hours { padding: .35rem var(--side) .6rem; }
+.hero .strip { display: flex; flex-direction: column-reverse; }
+.practise { flex: 1; background: var(--oxide); color: var(--on-oxide); padding-block: 2.5rem 3rem; }
+.practise:focus { outline: 0; }
+.practise h2 { font-size: 2.25rem; }
+.practise ul { list-style: none; padding: 0; margin-block: 1.25rem 1.75rem; border-top: 1px solid #ffffff40; }
+.practise li { border-bottom: 1px solid #ffffff40; }
+.practise button { display: grid; grid-template-columns: minmax(12rem, 1fr) 2.4fr; gap: .1rem 1.5rem; align-items: baseline; width: 100%; padding-block: .85rem; color: inherit; text-decoration: none; font-weight: 400; }
+.practise button strong { font-size: 1.375rem; font-stretch: 84%; line-height: 1.2; }
+.practise button:hover strong { text-decoration: underline; text-underline-offset: .2em; }
+.practise :focus-visible { outline-color: var(--on-oxide); }
+
+.clock { padding-block: .75rem 1.5rem; }
+.clock h1 { font-size: clamp(2.25rem, 5.4vw, 4rem); font-variant-numeric: tabular-nums; margin-bottom: .4rem; }
+.clock h1.late { color: var(--oxide); }
+.clock p { max-width: none; font-size: 1.1875rem; margin-bottom: 0; font-variant-numeric: tabular-nums; }
+.clock .strip { margin-top: 1rem; } .clock .sky { height: 3.25rem; }
+
+.columns { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 3rem; align-items: start; padding-block: 1rem 2.5rem; }
+.asks > * { margin-bottom: 2.25rem; }
+.warn { border-top: 3px solid var(--oxide); padding-top: .6rem; font-weight: 550; }
+.boxes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.25rem; align-items: end; }
+.box.wide { grid-column: 1 / -1; }
+.box label, .point legend { display: block; font-weight: 600; margin-bottom: .25rem; padding: 0; }
+.box .help, .point .help { margin-bottom: .35rem; }
+input[type=text], input[type=datetime-local], select, textarea { width: 100%; min-height: 2.75rem; font: inherit; color: var(--ink); background: var(--sheet); border: 1px solid var(--line); border-radius: 3px; padding: .45rem .65rem; }
+textarea { resize: vertical; display: block; }
+.with { display: flex; gap: 1.25rem; align-items: center; } .with button { flex: none; } .with input { min-width: 0; max-width: 17rem; }
+.point { border: 0; margin: 1.1rem 0 0; padding: 0; min-width: 0; }
+.choices { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+.choices label { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; cursor: pointer; }
+.choices input { width: 1.2rem; height: 1.2rem; margin: 0; accent-color: var(--oxide); }
+.answer:not(:empty) { margin-top: 1.5rem; border-top: 3px solid var(--ink); padding-top: .75rem; }
+.verdict { font-size: 1.5rem; line-height: 1.2; font-weight: 700; font-stretch: 84%; }
+.reasons { margin: 0 0 1rem; padding-left: 1.1rem; max-width: 42rem; } .reasons li { margin-bottom: .5rem; }
+.cite { font-size: 1rem; color: var(--soft); }
+summary { font-size: 1.625rem; line-height: 1.15; font-weight: 700; font-stretch: 84%; padding-block: .5rem; cursor: pointer; }
+details[open] summary { margin-bottom: .75rem; }
+
+.sheet { position: sticky; top: 1rem; background: var(--sheet); padding: 1.5rem clamp(1rem, 2.5vw, 2rem); box-shadow: 0 1px 2px #1a273330, 0 16px 32px -20px #1a273380; }
+.sheet .to, .subject { overflow-wrap: anywhere; } .subject { font-weight: 650; margin: 0; padding-block: .6rem; border-block: 1px solid var(--wall-deep); }
+pre { margin: 0 0 .75rem; padding-block: .75rem; max-height: 42vh; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font: 400 1rem/1.5 "Anek Latin", system-ui, sans-serif; border-bottom: 1px solid var(--wall-deep); }
+.said { font-weight: 600; }
+.keep { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.25rem; border-top: 1px solid var(--wall-deep); padding-top: .5rem; }
+.missing { font-weight: 550; margin-bottom: .5rem; }
+
+.messages { list-style: none; margin: 1.25rem 0; padding: 0; }
+.messages li { background: var(--sheet); padding: .85rem 1.1rem; margin-bottom: .6rem; max-width: 42rem; box-shadow: 0 1px 2px #1a273330; }
+.messages li:not(:last-child) { background: #edf3f7; box-shadow: none; }
+.messages p { margin: 0; } .from { color: var(--soft); font-size: 1rem; } .from time { color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+.compare { padding-block: 1.5rem 3rem; } .compare h1 { font-size: clamp(2.25rem, 5.4vw, 4rem); } .compare h1:focus { outline: 0; }
+.compare .lead { margin-top: 1rem; } .compare h2 { margin-top: 2.5rem; }
+.rows { list-style: none; padding: 0; margin-top: 2rem; } .rows li { border-top: 1px solid var(--line); padding-block: 1.1rem; display: grid; grid-template-columns: 13rem 1fr; gap: .25rem 2rem; } .rows li > p { grid-column: 2; margin: 0; }
+dl { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .5rem 1.5rem; max-width: 42rem; } dt { color: var(--soft); font-size: 1rem; } dd { margin: 0; font-weight: 650; font-size: 1.1875rem; line-height: 1.25; }
+.scroll { overflow-x: auto; } table { border-collapse: collapse; width: 100%; background: var(--sheet); } th, td { text-align: left; vertical-align: top; padding: .65rem 1rem; border-bottom: 1px solid var(--wall-deep); min-width: 10rem; overflow-wrap: anywhere; } thead th { color: var(--soft); font-weight: 550; } tbody th { font-weight: 600; } td .help { display: block; }
+
+footer { background: var(--oxide); color: var(--on-oxide); padding-block: 1.75rem 2rem; } footer p { max-width: none; } footer a { color: inherit; } footer :focus-visible { outline-color: var(--on-oxide); }
+.home ~ footer { padding-top: 0; }
+
+@media (max-width: 900px) {
+  .columns { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .sheet { position: static; } pre { max-height: none; }
+}
+@media (max-width: 600px) {
+  .boxes, .practise button, .rows li { grid-template-columns: minmax(0, 1fr); } .rows li > p { grid-column: 1; }
+  .hours span:nth-child(even) { visibility: hidden; }
+  nav { gap: 0 1.25rem; }
+}
+@media print {
+  html, body { background: #fff; } header, footer, .clock, .asks, .keep, .actions, .sheet h2, .sheet .help, .to { display: none !important; }
+  .columns { display: block; width: 100%; } .sheet { position: static; box-shadow: none; padding: 0; } pre { max-height: none; overflow: visible; border: 0; } .subject { border: 0; }
+}

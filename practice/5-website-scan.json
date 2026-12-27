@@ -1,0 +1,28 @@
+{
+  "title": "Four hundred knocks",
+  "about": "A school. The website is getting a lot of odd requests.",
+  "scene": "You are Kabir. You run the website of Example School in Jaipur, among many other things. It is Wednesday, after lunch.",
+  "you": { "role": "Our own organisation", "name": "Kabir, web administrator", "organisation": "Example School", "phone": "00000 00000", "email": "kabir@example.com", "address": "Jaipur, Rajasthan", "place": "Jaipur, Rajasthan, India", "domain": "school.example.com" },
+  "messages": [
+    { "at": "2026-06-17T13:15", "from": "Website alert", "text": "400 requests in two minutes from 198.51.100.77, all for pages that do not exist, such as /wp-login.php." },
+    { "at": "2026-06-17T13:35", "from": "What you find", "text": "Your site does not use WordPress. Every request got “page not found”. The site stayed fast." },
+    { "at": "2026-06-17T14:00", "from": "A public block list", "text": "198.51.100.77 has been reported by more than 3,000 websites this week for the same requests." },
+    { "at": "2026-06-17T14:20", "from": "What you find", "text": "Nobody signed in, nothing changed, and the requests have stopped." }
+  ],
+  "expected": {
+    "noticed": { "is": "2026-06-17T13:15", "why": "The alert is when you noticed.", "source": "directions", "where": "Direction (ii)" },
+    "kind": { "is": "none", "alsoFine": ["i", "unsure"], "why": "The list names targeted scanning of critical systems. This one knocked on every door in the street, and yours is a school website. If you are not sure, type i is the careful choice.", "source": "directions", "where": "Annexure I, i" },
+    "yes": [],
+    "decision": { "is": "not-listed", "why": "It was not aimed at you, nobody got in, and the system is not critical.", "source": "directions", "where": "Annexure I, i" }
+  },
+  "lessons": [
+    { "why": "The same requests would be a different matter if they were aimed at a payment system or a power network." },
+    { "why": "Keep the note you just wrote. If someone does get in next week, you will want to know what came first." }
+  ],
+  "facts": [
+    { "field": "description", "known": 2, "value": "400 requests for pages that do not exist. None worked." },
+    { "field": "source", "known": 1, "value": "198.51.100.77" },
+    { "field": "began", "known": 1, "value": "17 June, 13:15" },
+    { "field": "logs", "known": 1, "value": "Web server log" }
+  ]
+}

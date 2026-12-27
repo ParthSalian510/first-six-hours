@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>First Six Hours: practise and write a CERT-In incident report</title>
+  <meta name="description" content="India gives organisations six hours to report a cyber incident to CERT-In. Practise on a made-up one, or write your report. Nothing you type leaves the page.">
+  <meta name="theme-color" content="#dce6ee">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header>
+    <a id="home-link" href="#">First Six Hours</a>
+    <nav><button type="button" id="open">Open a saved report</button><input type="file" id="file" accept=".json,application/json" aria-label="Saved report" hidden><a id="keep" href="./first-six-hours.html" download>Keep a copy that works offline</a></nav>
+  </header>
+  <p id="problem" class="problem" role="alert" hidden></p>
+  <main id="main" tabindex="-1"></main>
+  <footer>
+    <p>This page is not from CERT-In and is not legal advice. It does not send anything for you, and nothing you type leaves it. The official documents were last read on <span id="read"></span>.</p>
+    <p><a href="https://github.com/ParthSalian510/first-six-hours" rel="noreferrer">Source on GitHub</a></p>
+  </footer>
+  <noscript>This page needs JavaScript. You can still report to CERT-In by email at incident@cert-in.org.in or by phone on 1800-11-4949.</noscript>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

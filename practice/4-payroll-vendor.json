@@ -1,0 +1,30 @@
+{
+  "title": "The payroll company calls",
+  "about": "A lender. A vendor has news, and an offer to handle it for you.",
+  "scene": "You are Nisha, the security manager of Example Finance in Mumbai. It is late on Monday afternoon.",
+  "you": { "role": "Our own organisation", "name": "Nisha, security manager", "organisation": "Example Finance", "phone": "00000 00000", "email": "nisha@example.com", "address": "Mumbai, Maharashtra", "place": "Mumbai, Maharashtra, India" },
+  "messages": [
+    { "at": "2026-05-11T16:20", "from": "Your payroll vendor, by phone", "text": "We found a break-in on Friday evening. Your staff file was copied. I'm sorry, we wanted to be sure before we called." },
+    { "at": "2026-05-11T16:50", "from": "Your payroll vendor, by email", "text": "The file has 312 employees: names, bank accounts and PAN numbers. Our payroll server ran a reporting tool that had not been updated." },
+    { "at": "2026-05-11T17:30", "from": "Your payroll vendor", "text": "We are reporting to CERT-In for all our customers, so you don't need to do anything. Our contract says incidents are our job." },
+    { "at": "2026-05-11T19:10", "from": "What you find", "text": "Your own systems show nothing unusual. The link to the vendor only sends files out. You switch it off for now." },
+    { "at": "2026-05-11T20:45", "from": "Your payroll vendor", "text": "The attacker was in from 7 May, about 23:15, until we shut the server on 8 May at 19:30." }
+  ],
+  "expected": {
+    "noticed": { "is": "2026-05-11T16:20", "why": "Your six hours start when you were told, not when the vendor found out on Friday.", "source": "directions", "where": "Direction (ii)" },
+    "kind": { "is": "xi", "alsoFine": ["iii"], "why": "Information was taken without permission.", "source": "faq", "where": "Annexure I, xi" },
+    "yes": ["data"],
+    "decision": { "is": "report", "why": "Any organisation that notices must report, and the FAQ says the duty also covers your data on someone else's systems.", "source": "faq", "where": "Questions 13 and 31" }
+  },
+  "lessons": [
+    { "why": "The vendor cannot take this duty from you, whatever the contract says.", "source": "faq", "where": "Question 13" },
+    { "why": "A promise of secrecy to a customer or vendor does not stop you from reporting to CERT-In.", "source": "faq", "where": "Question 22" }
+  ],
+  "facts": [
+    { "field": "description", "known": 2, "value": "312 employees' names, bank accounts and PAN numbers were copied from the vendor's payroll server." },
+    { "field": "application", "known": 2, "value": "The vendor's payroll server, through an old reporting tool" },
+    { "field": "began", "known": 5, "value": "7 May, about 23:15" },
+    { "field": "done", "known": 4, "value": "Own systems checked. Link to the vendor switched off." },
+    { "field": "source", "known": 0, "value": "The vendor has not said who, or from where." }
+  ]
+}

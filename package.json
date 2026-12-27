@@ -1,0 +1,29 @@
+{
+  "name": "first-six-hours",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Practise and write your first incident report to CERT-In, within six hours.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "node tools/vite.mjs",
+    "build": "node tools/vite.mjs build",
+    "types": "tsc --noEmit",
+    "test": "node --test \"rules/*.test.ts\" \"practice/*.test.ts\"",
+    "browser": "node tools/browser.ts",
+    "watch": "node tools/watch.ts"
+  },
+  "devDependencies": {
+    "@fontsource-variable/anek-latin": "^5",
+    "@types/node": "24.19.5",
+    "typescript": "5.9.3",
+    "vite": "7.3.8"
+  },
+  "overrides": {
+    "rollup": "npm:@rollup/wasm-node@^4",
+    "esbuild": "npm:esbuild-wasm@^0.28.0"
+  }
+}
