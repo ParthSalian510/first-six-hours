@@ -37,7 +37,7 @@ function home(): void {
   tick();
   show(el("div", { class: "home" }, hero,
     el("section", { class: "practise", id: "practise", tabIndex: -1 }, el("h2", {}, "Practise"),
-      el("p", {}, "Each one takes about ten minutes. Messages arrive, the clock moves, and you decide when to report and what to say. Everything in them is made up."),
+      el("p", {}, "Allow about ten minutes for each. Messages arrive, the clock moves, and you decide when to report and what to say. Everything in them is made up."),
       el("ul", {}, ...STORIES.map((s) => el("li", {}, el("button", { type: "button", onclick: () => { unsaved = false; tick = () => {}; practise(s, show, home); } }, el("strong", {}, s.title), el("span", {}, s.about))))),
       el("p", { class: "who" }, "The rule covers companies, small firms, service providers, data centres and government bodies. It does not cover private citizens."))));
 }

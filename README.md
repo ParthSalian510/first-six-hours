@@ -2,6 +2,8 @@
 
 India gives organisations six hours to tell CERT-In about a cyber incident. This page lets you practise that on a made-up one, and helps you write the report when it is real.
 
+[**Open First Six Hours**](https://parthsalian510.github.io/first-six-hours/). There is nothing to install and no account.
+
 ![A practice incident at 11:50. A stripe shows that nearly half of the six hours has gone. The messages so far are on the left and the report is on the right.](docs/first-six-hours.png)
 
 *A made-up incident. The stripe is the sky over those six hours, and the red paint is the time already gone.*
@@ -18,7 +20,7 @@ It is easier to think about these on a calm day.
 
 ## Practise
 
-There are five incidents, and each takes about ten minutes. Messages arrive, the clock moves, and you decide when to report and what to say. Afterwards you see your answers beside ours, with a link to the official text for each rule. There is no score.
+There are five incidents. Allow about ten minutes for each. Messages arrive, the clock moves, and you decide when to report and what to say. Afterwards you see your answers beside ours, with a link to the official text for each rule. There is no score.
 
 ## When it is real
 
@@ -33,8 +35,8 @@ There are five incidents, and each takes about ten minutes. Messages arrive, the
 
 - It is **not legal advice**, and it is not from CERT-In.
 - It does not send the report.
-- It covers CERT-In's rule in full. For commercial banks, SEBI-regulated firms and personal data, it only points to the other duty. Insurers, listed companies and other firms under RBI have rules that it does not cover.
-- No one has used it in a real incident yet.
+- It covers CERT-In's rule on reporting incidents, not the rest of its Directions. For commercial banks, SEBI-regulated firms and personal data, it only points to the other duty. Insurers, listed companies and other firms under RBI have rules that it does not cover.
+- It is new. No one has used it in a real incident, and no lawyer or compliance officer has checked it.
 
 ## Where the rules come from
 
