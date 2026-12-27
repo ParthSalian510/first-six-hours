@@ -7,16 +7,36 @@ import { readFileSync } from "node:fs";
 
 const last: { read: string; page: string; listed: string[]; sha256: Record<string, string> } = JSON.parse(readFileSync(new URL("../rules/official/read.json", import.meta.url), "utf8"));
 
-async function get(url: string): Promise<Buffer> {
+const PIECE = 64 * 1024;
+
+/** One request, tried up to four times. */
+async function ask(url: string, range?: string): Promise<{ status: number; total: number; body: Buffer }> {
   let why: unknown;
-  for (let i = 0; i < 3; i++) {
+  for (let i = 0; i < 4; i++) {
     try {
-      const r = await fetch(url, { signal: AbortSignal.timeout(45_000), headers: { "user-agent": "first-six-hours rule check" } });
+      const r = await fetch(url, { signal: AbortSignal.timeout(20_000), headers: { "user-agent": "first-six-hours rule check", ...(range && { range }) } });
       if (!r.ok) throw new Error(`answered ${r.status}`);
-      return Buffer.from(await r.arrayBuffer());
+      return { status: r.status, total: Number(/\/(\d+)$/.exec(r.headers.get("content-range") ?? "")?.[1]), body: Buffer.from(await r.arrayBuffer()) };
     } catch (e) { why = e; await new Promise((ok) => setTimeout(ok, 1500)); }
   }
   throw why;
+}
+
+const get = async (url: string) => (await ask(url)).body;
+
+/** A document, in small pieces: from GitHub the site is too slow to send a large file in one go. */
+async function getFile(url: string): Promise<Buffer> {
+  const first = await ask(url, `bytes=0-${PIECE - 1}`);
+  if (first.status !== 206) return first.body;
+  if (!first.total) throw new Error("did not say how long the file is");
+  const parts = [first.body];
+  for (let at = first.body.length; at < first.total;) {
+    const next = await ask(url, `bytes=${at}-${Math.min(at + PIECE, first.total) - 1}`);
+    if (next.status !== 206 || next.total !== first.total || !next.body.length) throw new Error("the file changed while it was being read");
+    parts.push(next.body);
+    at += next.body.length;
+  }
+  return Buffer.concat(parts);
 }
 const said = (e: unknown) => { const x = e as Error & { cause?: { code?: string } }; return x.cause?.code ?? x.message; };
 
@@ -24,7 +44,7 @@ const said = (e: unknown) => { const x = e as Error & { cause?: { code?: string 
 const changed: string[] = [], missed: string[] = [];
 for (const [url, sum] of Object.entries(last.sha256)) {
   try {
-    const file = await get(url);
+    const file = await getFile(url);
     if (file.subarray(0, 5).toString() !== "%PDF-") changed.push(`- Not a PDF any more: ${url}`);
     else if (createHash("sha256").update(file).digest("hex") !== sum) changed.push(`- Changed: ${url}`);
   } catch (e) { missed.push(`- ${url} (${said(e)})`); }
