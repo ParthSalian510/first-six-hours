@@ -170,6 +170,19 @@ const checks: [string, () => Promise<void>][] = [
     assert.equal(await t.run("return $('#f-name').value + '|' + $('#kind').value + '|' + $('#noticed').value + '|' + $('#problem').hidden"), "Meera|xi|2026-02-10T09:12|true");
     assert.match(await t.run("return $('.subject').textContent"), /^Subject: Follow-up/);
   }],
+  ["copy, print, and the warning before unsaved work is lost", async () => {
+    const t = await tab(site);
+    await t.run(`window.copied = []; Object.defineProperty(navigator, "clipboard", { value: { writeText: async (x) => { copied.push(x); } } }); press("I have an incident now"); set("#noticed", "2026-02-10T09:12"); set("#f-name", "Meera"); press("Copy the report");`);
+    assert.equal(await t.run("return copied.length === 1 && copied[0].startsWith('To CERT-In,') && copied[0].includes('Meera')"), true);
+    await t.s("Emulation.setEmulatedMedia", { media: "print" });
+    assert.equal(await t.run("return $('.missing').offsetParent === null"), true);
+    assert.deepEqual(await t.run("const r = $('#report'); return [r.offsetParent !== null, r.scrollHeight <= r.clientHeight + 1, all('input, select, textarea, button').filter((n) => n.offsetParent).length]"), [true, true, 0]);
+    await t.s("Emulation.setEmulatedMedia", { media: "" });
+    const { result } = await t.s("Runtime.evaluate", { expression: "const e = new Event('beforeunload', { cancelable: true }); dispatchEvent(e); e.defaultPrevented", returnByValue: true });
+    assert.equal(result.value, true);
+    const clean = await tab(site);
+    assert.equal(await clean.run("const e = new Event('beforeunload', { cancelable: true }); dispatchEvent(e); return e.defaultPrevented"), false);
+  }],
   ["phone: nothing is wider than the screen, and every box has a name", async () => {
     const t = await tab(site, { width: 360, height: 740 });
     const fits = async (where: string) => assert.equal(await t.run("return Math.max(document.documentElement.scrollWidth, innerWidth)"), 360, where);

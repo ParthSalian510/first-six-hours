@@ -123,6 +123,6 @@ footer { background: var(--oxide); color: var(--on-oxide); padding-block: 1.75re
   td::before { content: attr(data-of); display: block; color: var(--soft); font-size: 1rem; margin-top: .25rem; }
 }
 @media print {
-  html, body { background: #fff; } header, footer, .clock, .asks, .keep, .actions, .sheet h2, .sheet .help, .to { display: none !important; }
+  html, body { background: #fff; } header, footer, .clock, .asks, .keep, .actions, .sheet h2, .sheet .help, .missing, .to { display: none !important; }
   .columns { display: block; width: 100%; } .sheet { position: static; box-shadow: none; padding: 0; } pre { max-height: none; overflow: visible; border: 0; } .subject { border: 0; }
 }
