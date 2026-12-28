@@ -57,7 +57,7 @@ function real(book: Book): void {
     changed: () => { unsaved = true; note.textContent = "Not saved."; },
     sent: () => { book.sent.push({ at: fromMs(Date.now()), draft: structuredClone(book.draft) }); unsaved = true; note.textContent = "Not saved. Save it now, so you can write the follow-up later."; d.refresh(); },
   });
-  d.node.querySelector(".sheet")!.append(el("div", { class: "keep" }, el("button", { type: "button", onclick: saveNow }, "Save to a file"), note));
+  d.node.querySelector(".side")!.append(el("div", { class: "keep" }, el("button", { type: "button", onclick: saveNow }, "Save to a file"), note));
   tick = d.refresh;
   show(d.node);
 }
@@ -73,6 +73,8 @@ file.addEventListener("change", async () => {
   } catch (e) { problem.textContent = (e as Error).message; problem.hidden = false; }
 });
 $("home-link").addEventListener("click", (e) => { e.preventDefault(); if (mayLeave()) home(); });
+// Paper shows the report, whichever question is open.
+addEventListener("beforeprint", () => { const r = document.querySelector<HTMLDetailsElement>(".step:last-child"); if (r) r.open = true; });
 addEventListener("beforeunload", (e) => { if (unsaved) e.preventDefault(); });
 $("read").textContent = day(toMs(`${Object.values(SOURCES).map((s) => s.read).sort()[0]}T00:00`)!);
 if (location.protocol === "file:") $("keep").hidden = true;

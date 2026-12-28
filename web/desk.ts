@@ -20,7 +20,7 @@ const ANSWERS = {
   ask: "Not certain. Ask whoever decides on compliance, and do it now.",
   "not-listed": "It is not on the list.",
 } as const;
-const PARTS = [["what", "What happened"], ["you", "Who is reporting"], ["system", "The affected system"], ["more", "What else you have"]] as const;
+const SHORT = { report: "Yes, within six hours", ask: "Ask compliance", "not-listed": "Not on the list" } as const;
 
 export function desk(o: Options): Desk {
   const { book } = o, d = book.draft;
@@ -66,37 +66,59 @@ export function desk(o: Options): Desk {
     input.value = d.fields[id];
     return el("div", { class: f.long ? "box wide" : "box" }, el("label", { for: `f-${id}` }, f.ask), f.help && el("p", { class: "help", id: help }, f.help), input);
   };
-  const part = ([id, title]: (typeof PARTS)[number]) => {
-    const boxes = el("div", { class: "boxes" }, ...FIELDS.filter((f) => f.part === id).map(box));
-    return id === "what" ? el("section", {}, el("h2", {}, title), boxes) : el("details", { open: id === "you" && !o.practice }, el("summary", {}, title), boxes);
+  const boxes = (part: Field["part"]) => el("div", { class: "boxes" }, ...FIELDS.filter((f) => f.part === part).map(box));
+
+  /** One question. Only one is open at a time, and a closed one shows its answer on its line. */
+  const steps: { node: HTMLDetailsElement; now: HTMLElement; said(): string }[] = [];
+  const step = (title: string, said: () => string, ...kids: (Node | string | false)[]) => {
+    const now = el("span", { class: "now" }), at = steps.length;
+    const node = el("details", { class: "step", open: !at }, el("summary", {}, el("h2", {}, title), now), el("div", { class: "inside" }, ...kids));
+    node.name = "step";
+    node.addEventListener("toggle", () => { if (node.open) for (const s of steps) if (s.node !== node) s.node.open = false; });
+    steps.push({ node, now, said });
+    return node;
+  };
+  const go = (to: HTMLDetailsElement) => {
+    for (const s of steps) s.node.open = s.node === to;
+    const line = to.querySelector("summary")!, { top } = line.getBoundingClientRect();
+    line.focus({ preventScroll: true });
+    if (top < 0 || top > innerHeight / 2) line.scrollIntoView({ block: "start" });
+  };
+  const onward = () => {
+    const at = steps.length;
+    return el("button", { type: "button", class: "main", onclick: () => go(steps[at + 1]!.node) }, "Continue");
   };
 
   const node = el("div", { class: "desk" }, clockBox,
     el("div", { class: "columns" },
-      el("div", { class: "asks" },
-        o.before,
-        !o.practice && el("p", { class: "warn" }, "Do not write this on a computer that may be affected. Whoever is inside it could read along."),
-        el("section", {}, el("h2", {}, "When did you notice?"),
+      el("div", { class: "side" }, o.before,
+        !o.practice && el("p", { class: "warn" }, "Do not write this on a computer that may be affected. Whoever is inside it could read along.")),
+      el("div", { class: "steps" },
+        step("When did you notice?", () => d.noticed.slice(11),
           el("p", { class: "help" }, "The first moment you noticed, or were told. Not when you were sure, and not when it began. If two times are possible, the earlier one is safer."),
           el("div", { class: "boxes" },
             el("div", { class: "box wide" }, el("label", { for: "noticed" }, "Date and time, in India"), el("div", { class: "with" }, noticed, nowButton)),
-            el("div", { class: "box wide" }, el("label", { for: "toldBy" }, "If someone told you, who?"), toldBy))),
-        el("section", {}, el("h2", {}, "Does it count?"),
+            el("div", { class: "box wide" }, el("label", { for: "toldBy" }, "If someone told you, who?"), toldBy)), onward()),
+        step("Does it count?", () => d.kind ? SHORT[decide(d.kind, d.points).answer] : "",
           el("div", { class: "box wide" }, el("label", { for: "kind" }, "What kind of incident is it?"), kind),
-          ...radios, answer),
-        ...PARTS.map(part),
-        el("details", {}, el("summary", {}, "Who else you may owe a report"), el("div", { class: "choices" }, ...owed), owedList,
-          el("p", { class: "help" }, "Insurers, listed companies and other firms under RBI have rules of their own that are not covered here."))),
-      el("section", { class: "sheet", aria: { labelledby: "report-title" } },
-        el("h2", { id: "report-title" }, "Your report"),
-        el("p", { class: "to" }, "Email it to ", el("strong", {}, MAIL), ` or phone ${PHONE}.`),
-        subject, report, missing,
-        el("div", { class: "actions" },
-          o.practice && markSent,
-          el("button", { type: "button", class: o.practice ? "" : "main", onclick: () => copy(letter.text, report, "Report copied.") }, "Copy the report"),
-          el("button", { type: "button", onclick: () => copy(letter.subject, subject, "Subject copied.") }, "Copy the subject"),
-          el("button", { type: "button", onclick: () => print() }, "Print"), !o.practice && markSent, said),
-        sentNote)));
+          ...radios, answer, onward()),
+        step("What happened?", () => d.fields.description.trim(), boxes("what"), onward()),
+        step("The details", () => { const n = FIELDS.filter((f) => (f.part === "more" || f.part === "system") && d.fields[f.id].trim() && !(o.practice && f.id === "place")).length; return n ? `${n} filled in` : ""; },
+          el("p", { class: "help" }, "Fill in only what you know. The report says “Not known yet” for the rest."), boxes("more"), el("h3", {}, "The affected system"), boxes("system"), onward()),
+        !o.practice && step("Who is reporting?", () => d.fields.name.trim(), boxes("you"), onward()),
+        step("Your report", () => "",
+          el("section", { class: "sheet", aria: { label: "Your report" } },
+            el("p", { class: "to" }, "Email it to ", el("strong", {}, MAIL), ` or phone ${PHONE}.`),
+            subject, report, missing,
+            el("div", { class: "actions" },
+              o.practice && markSent,
+              el("button", { type: "button", class: o.practice ? "" : "main", onclick: () => copy(letter.text, report, "Report copied.") }, "Copy the report"),
+              el("button", { type: "button", onclick: () => copy(letter.subject, subject, "Subject copied.") }, "Copy the subject"),
+              el("button", { type: "button", onclick: () => print() }, "Print"), !o.practice && markSent, said),
+            sentNote),
+          el("details", { class: "owed" }, el("summary", {}, "Who else you may owe a report"), el("div", { class: "choices" }, ...owed), owedList,
+            el("p", { class: "help" }, "Insurers, listed companies and other firms under RBI have rules of their own that are not covered here."))))));
+  if (book.sent.length) go(steps.at(-1)!.node);
 
   let lastAnswer = "", lastStrip = "";
   function refresh(): void {
@@ -104,7 +126,7 @@ export function desk(o: Options): Desk {
     const key = JSON.stringify([words, at]);
     if (key !== lastStrip) {
       lastStrip = key;
-      clockBox.replaceChildren(el("h1", { class: words.late ? "late" : "" }, words.main), el("p", {}, words.more), strip(at !== null && at <= now + 60_000 ? at : now, now, at !== null));
+      clockBox.replaceChildren(...[el("h1", { class: words.late ? "late" : "" }, words.main), el("p", {}, words.more), at !== null && at <= now + 60_000 && strip(at, now, true)].filter((n) => n !== false));
     }
     if (d.kind) {
       const r = decide(d.kind, d.points), text = JSON.stringify(r);
@@ -115,6 +137,7 @@ export function desk(o: Options): Desk {
 
     const gone = ([["name", "your name"], ["phone", "a phone number"], ["description", "what happened"]] as const).filter(([id]) => !d.fields[id].trim()).map(([, w]) => w);
     missing.textContent = gone.length ? `Before you send it, add ${gone.join(gone.length > 2 ? ", " : " and ").replace(/, ([^,]*)$/, " and $1")}.` : "";
+    for (const s of steps) s.now.textContent = s.said();
     const last = book.sent.at(-1);
     letter = last ? followUp(last, d) : write(d);
     subject.textContent = `Subject: ${letter.subject}`;

@@ -16,16 +16,22 @@ export function practise(story: Story, show: (n: HTMLElement) => void, leave: ()
   let step = 0;
   const now = () => toMs(story.messages[step]!.at)!;
   const log = el("ol", { class: "messages", aria: { live: "polite" } });
-  const next = el("button", { type: "button", class: "main", onclick: () => { step++; say(); d.refresh(); } });
+  const older = el("ol", { class: "messages" }), count = el("summary"), earlier = el("details", { class: "earlier", hidden: true }, count, older);
+  const next = el("button", { type: "button", class: "next second", onclick: () => { step++; say(); d.refresh(); } });
   const left = el("span", { class: "help" });
   const say = () => {
     const m = story.messages[step]!, more = story.messages.length - step - 1;
+    if (step) {
+      older.append(log.lastElementChild!);
+      count.textContent = step === 1 ? "1 earlier message" : `${step} earlier messages`;
+      earlier.hidden = false;
+    }
     log.append(el("li", {}, el("p", { class: "from" }, el("time", {}, time(toMs(m.at)!)), " ", m.from), el("p", {}, m.text)));
     next.hidden = more === 0;
     if (more) next.textContent = `What happens next? (${time(toMs(story.messages[step + 1]!.at)!)})`;
-    left.textContent = more ? "Fill in what you can first. You can send the report at any point." : "That is all you will hear for now. Finish the report and send it.";
+    left.textContent = more ? "You can send the report at any point." : "That is all you will hear for now. Finish the report and send it.";
   };
-  const before = el("section", { class: "story" }, el("h2", {}, story.title), el("p", {}, story.scene), log, el("div", { class: "actions" }, next, left));
+  const before = el("section", { class: "story" }, el("h2", {}, story.title), el("p", {}, story.scene), earlier, log, el("div", { class: "actions" }, next, left));
   const d = desk({ book, now, practice: true, before, changed: () => {}, sent: () => show(compare(story, book, step, leave)) });
   say();
   show(d.node);

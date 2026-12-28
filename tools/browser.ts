@@ -24,7 +24,7 @@ await new Promise<void>((ok) => server.listen(0, "127.0.0.1", ok));
 const site = `http://127.0.0.1:${(server.address() as { port: number }).port}/`;
 
 const profile = mkdtempSync(join(tmpdir(), "six-hours-"));
-const child = spawn(chrome, ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${profile}`, "--no-first-run", "--disable-background-networking", "--disable-component-update", ...(process.env.CI ? ["--no-sandbox"] : []), "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
+const child = spawn(chrome, ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${profile}`, "--no-first-run", "--hide-scrollbars", "--disable-background-networking", "--disable-component-update", ...(process.env.CI ? ["--no-sandbox"] : []), "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
 const address = await new Promise<string>((ok, no) => {
   let out = "";
   child.stderr.on("data", (b) => { out += b; const m = /ws:\/\/\S+/.exec(out); if (m) ok(m[0]); });
@@ -124,10 +124,10 @@ const checks: [string, () => Promise<void>][] = [
       await t.run(`all('.practise li button')[${i}].click();`);
       if (i === 0) {
         await t.picture("practice-start");
-        await t.run(`press("Use the story's time"); set("#toldBy", "Meera, accounts"); set("#kind", "v"); pick("scale", "yes"); set("#f-description", "Files on two servers, fs-01 and fs-02, are locked. A note asks for money. We do not know yet whether files were copied."); for (let n = 0; n < 3; n++) $(".story button.main").click(); $("#report").scrollTop = 0; scrollTo(0, 60);`);
+        await t.run(`press("Use the story's time"); set("#toldBy", "Meera, accounts"); set("#kind", "v"); pick("scale", "yes"); set("#f-description", "Files on two servers, fs-01 and fs-02, are locked. A note asks for money. We do not know yet whether files were copied."); for (let n = 0; n < 3; n++) $(".story .next").click(); for (let n = 0; n < 2; n++) $(".step[open] .main").click(); document.activeElement.blur(); scrollTo(0, 0);`);
         await t.picture("readme");
       }
-      await t.run(`press("Use the story's time"); set("#kind", "v"); while ($(".story button.main:not([hidden])")) $(".story button.main").click();`);
+      await t.run(`press("Use the story's time"); set("#kind", "v"); while ($(".story .next:not([hidden])")) $(".story .next").click();`);
       if (i === 0) await t.picture("practice-end", true);
       await t.run(`press("Send it");`);
       const shown: string = await t.run("return $('.compare').innerText");
@@ -138,6 +138,37 @@ const checks: [string, () => Promise<void>][] = [
     }
     assert.deepEqual(t.requests(), []);
     assert.deepEqual(t.errors(), []);
+  }],
+  ["one question at a time, one red button, one message open", async () => {
+    for (const [width, height] of [[1280, 900], [360, 740]] as const) for (const practice of [true, false]) {
+      const t = await tab(site, { width, height });
+      await t.run(practice ? "all('.practise li button')[0].click();" : 'press("I have an incident now");');
+      const red = () => t.run("return all('#main button.main').filter((n) => n.checkVisibility()).map((n) => n.textContent).join('|')");
+      const open = () => t.run("return all('.step[open] h2').map((n) => n.textContent).join('|')");
+      assert.equal(await t.run("return !!$('.clock .strip')"), false, "no deadline before a time is set");
+      if (practice) {
+        const top = () => t.run("return Math.round($('.steps').getBoundingClientRect().top + scrollY)");
+        await t.run("$('.story .next').click();");
+        const second = await top();
+        await t.run("$('.story .next').click(); $('.story .next').click();");
+        assert.ok(Math.abs(await top() - second) <= 60, `the question moved from ${second} to ${await top()}`);
+        assert.equal(await t.run("return all('.story li').filter((n) => n.checkVisibility()).length"), 1);
+        assert.equal(await t.run("return $('.earlier summary').textContent"), "3 earlier messages");
+      }
+      await t.run(`set("#noticed", "2026-02-10T09:12"); set("#kind", "v"); pick("scale", "yes"); set("#f-description", "Files are locked."); set("#f-os", "Windows");`);
+      const want = ["When did you notice?", "Does it count?", "What happened?", "The details", ...(practice ? [] : ["Who is reporting?"]), "Your report"];
+      for (const title of want) {
+        assert.equal(await open(), title);
+        assert.equal(await red(), title !== "Your report" ? "Continue" : practice ? "Send it, and see how you did" : "Copy the report");
+        const line = await t.run("return $('.step[open] summary').getBoundingClientRect().top");
+        assert.ok(title === want[0] || (line >= 0 && line < height / 2 + 1), `${title} opens at ${line}`);
+        if (title !== "Your report") { await t.run("$('.step[open] .main').click(); await new Promise((ok) => setTimeout(ok, 50));"); assert.equal(await t.run("return document.activeElement === $('.step[open] summary')"), true); }
+      }
+      assert.deepEqual(await t.run("return all('.now').map((n) => n.textContent)"), ["09:12", "Yes, within six hours", "Files are locked.", "1 filled in", ...(practice ? [] : [""]), ""]);
+      await t.run("all('.step summary')[1].click(); await new Promise((ok) => setTimeout(ok, 50));");
+      assert.equal(await open(), "Does it count?", "any question can be opened again");
+      assert.deepEqual(t.errors(), []);
+    }
   }],
   ["the saved copy works from a file with no internet", async () => {
     const t = await tab(pathToFileURL(join(import.meta.dirname, "../dist/first-six-hours.html")).href, { offline: true });
@@ -168,11 +199,12 @@ const checks: [string, () => Promise<void>][] = [
     assert.match(await t.run("return $('#problem').hidden ? '' : $('#problem').textContent"), /not saved by First Six Hours/);
     await give(save({ draft: d, sent: [{ at: "2026-02-10T14:00", draft: d }] }));
     assert.equal(await t.run("return $('#f-name').value + '|' + $('#kind').value + '|' + $('#noticed').value + '|' + $('#problem').hidden"), "Meera|xi|2026-02-10T09:12|true");
+    assert.equal(await t.run("return $('.step[open] h2').textContent"), "Your report");
     assert.match(await t.run("return $('.subject').textContent"), /^Subject: Follow-up/);
   }],
   ["copy, print, and the warning before unsaved work is lost", async () => {
     const t = await tab(site);
-    await t.run(`window.copied = []; Object.defineProperty(navigator, "clipboard", { value: { writeText: async (x) => { copied.push(x); } } }); press("I have an incident now"); set("#noticed", "2026-02-10T09:12"); set("#f-name", "Meera"); press("Copy the report");`);
+    await t.run(`window.copied = []; Object.defineProperty(navigator, "clipboard", { value: { writeText: async (x) => { copied.push(x); } } }); press("I have an incident now"); set("#noticed", "2026-02-10T09:12"); set("#f-name", "Meera"); press("Your report"); press("Copy the report"); await new Promise((ok) => setTimeout(ok, 50));`);
     assert.equal(await t.run("return copied.length === 1 && copied[0].startsWith('To CERT-In,') && copied[0].includes('Meera')"), true);
     await t.s("Emulation.setEmulatedMedia", { media: "print" });
     assert.equal(await t.run("return $('.missing').offsetParent === null"), true);
@@ -190,13 +222,17 @@ const checks: [string, () => Promise<void>][] = [
     await t.picture("phone-home", true);
     assert.deepEqual(await t.run(wide), []);
     await fits("first page");
-    await t.run(`press("I have an incident now"); all("details").forEach((d) => d.open = true); set("#kind", "xix");`);
-    await fits("report");
-    assert.deepEqual(await t.run(wide), []);
+    await t.run(`press("I have an incident now"); set("#kind", "xix"); $(".owed").open = true;`);
+    const small = "return all('button, select, summary, input[type=text]').filter((n) => n.checkVisibility() && n.getBoundingClientRect().height < 43).map((n) => n.textContent.slice(0, 30) + n.id)";
+    for (let i = 0; i < 6; i++) {
+      await t.run(`all(".step").forEach((d, n) => d.open = n === ${i}); await new Promise((ok) => setTimeout(ok, 50));`);
+      await fits(`question ${i + 1}`);
+      assert.deepEqual(await t.run(wide), []);
+      assert.deepEqual(await t.run(small), []);
+    }
     assert.deepEqual(await t.run("return all('input:not([hidden]), select, textarea').filter((n) => !n.labels.length).map((n) => n.id || n.name)"), []);
-    assert.deepEqual(await t.run("return all('button, select, summary, input[type=text]').filter((n) => n.offsetParent && n.getBoundingClientRect().height < 43).map((n) => n.textContent.slice(0, 30) + n.id)"), []);
     await t.picture("phone-real", true);
-    await t.run(`press("First Six Hours"); all('.practise li button')[0].click(); while ($(".story button.main:not([hidden])")) $(".story button.main").click(); press("Send it");`);
+    await t.run(`press("First Six Hours"); all('.practise li button')[0].click(); while ($(".story .next:not([hidden])")) $(".story .next").click(); press("Send it");`);
     await fits("comparison");
     assert.equal(await t.run("return all('td').filter((n) => n.getBoundingClientRect().right > 360).length"), 0);
     await t.picture("phone-compare", true);

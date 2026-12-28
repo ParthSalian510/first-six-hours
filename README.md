@@ -4,7 +4,7 @@ India gives organisations six hours to tell CERT-In about a cyber incident. This
 
 [**Open First Six Hours**](https://parthsalian510.github.io/first-six-hours/). There is nothing to install and no account.
 
-![A practice incident at 11:50. A stripe shows that nearly half of the six hours has gone. The messages so far are on the left and the report is on the right.](docs/first-six-hours.png)
+![A practice incident at 11:50. A stripe shows that nearly half of the six hours has gone. The newest message is on the left. On the right, one question is open, and the answered ones are folded into single lines.](docs/first-six-hours.png)
 
 *A made-up incident. The stripe is the sky over those six hours, and the red paint is the time already gone.*
 

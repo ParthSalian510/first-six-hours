@@ -29,7 +29,7 @@ export function strip(from: number, now: number, set: boolean): HTMLElement {
 
 /** The same in words, which is what screen readers get. */
 export function inWords(noticed: number | null, now: number): { main: string; more: string; late?: boolean } {
-  if (noticed === null) return { main: "When did you notice it?", more: "The six hours start when you noticed the incident, or when someone told you." };
+  if (noticed === null) return { main: "The clock starts when you notice", more: "Set the time, and the six hours show here." };
   const c = clock(noticed, now);
   if (c.state === "future") return { main: "That time has not come yet", more: "Check the date and time you noticed it." };
   const other = day(c.due) !== day(now) ? ` on ${day(c.due)}` : "";
